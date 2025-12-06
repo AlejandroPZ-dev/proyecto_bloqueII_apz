@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cocktail Lounge - Buscador de Cócteles</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header con menú hamburguesa -->
+    <header>
+        <nav class="navbar-custom">
+            <div class="container">
+                <div class="nav-content">
+                    <div class="logo">
+                        <span class="logo-icon">🍸</span>
+                        <span class="logo-text">The Cocktail Lounge</span>
+                    </div>
+                    
+                    <!-- Menú hamburguesa (sin Bootstrap) -->
+                    <button class="hamburger" id="hamburger" aria-label="Menú">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                
+                <!-- Menú desplegable -->
+                <div class="menu-dropdown" id="menuDropdown">
+                    <a href="#home">Inicio</a>
+                    <a href="#search">Buscar</a>
+                    <a href="#about">Acerca de</a>
+                    <a href="#contact">Contacto</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container text-center">
+                <h1 class="hero-title">Descubre el Arte de la Coctelería</h1>
+                <p class="hero-subtitle">Explora nuestra exclusiva colección de recetas de cócteles clásicos y contemporáneos</p>
+            </div>
+        </section>
+
+        <!-- Buscador Section -->
+        <section class="search-section" id="search">
+            <div class="container">
+                <div class="search-box">
+                    <h2 class="section-title">Encuentra tu Cóctel Perfecto</h2>
+                    
+                    <!-- Buscador -->
+                    <div class="row justify-content-center mb-4">
+                        <div class="col-12 col-md-8">
+                            <div class="input-group search-input-group">
+                                <input 
+                                    type="text" 
+                                    class="form-control search-input" 
+                                    id="searchInput" 
+                                    placeholder="Buscar cóctel (ej: Margarita, Mojito...)"
+                                    aria-label="Buscar cóctel">
+                                <button 
+                                    class="btn btn-search" 
+                                    type="button" 
+                                    id="searchBtn">
+                                    Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón aleatorio -->
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-8">
+                            <button 
+                                class="btn btn-random w-100" 
+                                type="button" 
+                                id="randomBtn">
+                                🎲 Sorpréndeme con un Cóctel Aleatorio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerta de error (Bootstrap) -->
+                <div class="row justify-content-center mt-4">
+                    <div class="col-12 col-md-8">
+                        <div class="alert alert-danger alert-dismissible fade" role="alert" id="errorAlert" style="display: none;">
+                            <span id="errorMessage"></span>
+                            <button type="button" class="btn-close" aria-label="Close" id="closeAlert"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner-border text-light" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-3">Buscando cócteles...</p>
+                </div>
+
+                <!-- Resultados -->
+                <div class="results-container" id="resultsContainer">
+                    <div class="row" id="cocktailsGrid">
+                        <!-- Las tarjetas se generarán dinámicamente aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal-custom" id="modalCustom">
+            <button class="modal-close" id="modalClose">&times;</button>
+            
+            <div class="modal-body-custom" id="modalBody">
+                <!-- El contenido se generará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2024 The Cocktail Lounge</p>
+            <p class="footer-small">Proyecto Bloque II - Desarrollo Web Inicial</p>
+            <p class="footer-small">IES El Majuelo - Ciclo Superior DAM</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Personalizado -->
+    <script src="js/script.js"></script>
+</body>
+</html>
